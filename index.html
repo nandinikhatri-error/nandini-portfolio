@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nandini Khatri, portfolio</title>
+<meta name="claude:search" content="A hacker-styled cyber security portfolio with matrix rain, name-based generative art, a command terminal, a code-cracking vault puzzle, an IAM demo, a phishing game and English or German.">
+<meta name="description" content="Nandini Khatri: junior cyber security and IAM portfolio with interactive demos.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#0d2a5c;--ink:#eef3ff;--card:#12336be8;--a:#a9c8ff;--b:#ffd27a;--c:#8ff0d2;--bad:#ff9d8f;color-scheme:dark}
+:root[data-theme=hacker]{--bg:#020a05;--ink:#c9ffd8;--card:#06160deb;--a:#2dff7a;--b:#b6ff3a;--c:#5dffd0;--bad:#ff5c5c;color-scheme:dark}
+:root[data-theme=riso]{--bg:#f7f8fb;--ink:#16247a;--card:#fffffff0;--a:#1b3fd1;--b:#d6005f;--c:#00715c;--bad:#b3261e;color-scheme:light}
+:root[data-theme=neon]{--bg:#070b1a;--ink:#d8f7ff;--card:#0e1530e6;--a:#00e5ff;--b:#ff4fd8;--c:#39ff88;--bad:#ff6b6b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 ui-monospace,Menlo,Consolas,monospace;overflow-x:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.5;pointer-events:none}
+nav{position:fixed;left:0;right:0;top:0;z-index:8;background:var(--bg);border-bottom:1px solid var(--a);padding:calc(.4rem + env(safe-area-inset-top,0px)) .6rem .4rem;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+#brand{color:var(--c);font-weight:700;text-decoration:none;margin-right:auto;white-space:nowrap}
+#links{order:5;flex:1 0 100%;display:flex;gap:1rem;overflow-x:auto;white-space:nowrap}
+#links a{text-decoration:none;color:var(--ink);padding:.15rem 0;border-bottom:2px solid transparent}
+#links a[aria-current]{color:var(--c);border-color:var(--c)}
+@media (min-width:75rem){#links{order:0;flex:0 1 auto;margin-right:auto}}
+@media (max-width:26rem){nav{gap:.25rem;font-size:13px}nav button{padding:.3rem .45rem}}
+#bar{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--c)}
+main{max-width:68rem;margin:auto;padding:0 1.1rem 3rem}
+h1{font-size:clamp(2.2rem,9vw,4.5rem);line-height:1;color:var(--a);text-shadow:0 0 18px var(--a);animation:glitch 4s infinite;margin:.2em 0}
+h2{color:var(--b);font-size:clamp(1.6rem,5vw,2.4rem);margin:3rem 0 1rem;line-height:1.2}
+a{color:var(--a)}
+button{font:inherit;cursor:pointer;background:var(--card);color:var(--ink);border:1px solid var(--a);border-radius:6px;padding:.35rem .8rem;transition:transform .2s,box-shadow .2s}
+button:hover:not(:disabled){box-shadow:0 0 16px var(--a);transform:translateY(-2px)}
+button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true]{border-color:var(--c);color:var(--c)}
+:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+input[type=text]{width:100%;font:16px ui-monospace,Menlo,monospace;background:none;color:var(--ink);border:1px solid var(--a);border-radius:6px;padding:.45rem}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.6rem 0}
+.box{display:block;min-width:0;background:var(--card);border:1px solid var(--a);border-radius:12px;padding:1rem;margin-bottom:.9rem;transition:opacity .5s,transform .25s,box-shadow .25s,translate .5s}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr));gap:1rem;align-items:start}
+.cards>.box{margin:0}
+.tilt:hover{box-shadow:0 0 22px var(--a)}
+.pre{opacity:0;translate:0 30px}
+.hero{min-height:calc(100vh - 7rem);display:grid;align-content:center;align-items:center;gap:1rem}
+.hero svg{width:min(23rem,100%);justify-self:center}
+@media (min-width:52rem){.hero{grid-template-columns:1fr 1fr}}
+#type{min-height:3.2em}
+.cta{display:inline-block;border:1px solid var(--c);border-radius:6px;padding:.4rem 1.1rem;color:var(--c);text-decoration:none}
+.sweep{transform-origin:160px 120px;animation:spin 4s linear infinite}.blink{animation:blink 1s steps(2) infinite}
+.orbit{transform-origin:160px 120px;animation:spin 18s linear infinite}
+.flow{stroke-dasharray:6 6;animation:flow 1s linear infinite}
+.art{display:block;width:100%;height:8rem;margin-bottom:.6rem;fill:none;stroke:var(--a);stroke-width:2}
+summary{cursor:pointer;font-weight:700}
+.dim{opacity:.3}.match{border-color:var(--c);box-shadow:0 0 22px var(--c)}
+#iam-svg{width:100%;max-width:34rem;display:block;margin:auto}
+#iam-svg text{fill:var(--ink);font-size:13px}
+.log{white-space:pre-wrap;overflow-wrap:anywhere;max-height:13rem;overflow:auto;color:var(--c)}
+#cmd{width:100%;font:16px ui-monospace,Menlo,monospace;background:none;color:var(--c);border:0;border-bottom:1px solid var(--c);padding:.3rem 0}
+.term-top{display:flex;gap:.35rem;margin-bottom:.6rem}.term-top i{width:.7rem;height:.7rem;border-radius:50%;background:var(--b)}.term-top i+i{background:var(--a)}.term-top i+i+i{background:var(--c)}
+#stego{width:100%;max-width:24rem;border-radius:8px;image-rendering:pixelated;display:block}
+output{display:block;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--c);margin-top:.4rem}
+meter,progress{width:100%;accent-color:var(--c)}
+#q{font-size:1.15rem;min-height:3.2em}
+.time{border-left:2px solid var(--a);margin-left:.5rem;padding-left:1.4rem}
+.time .box{position:relative}.time .box::before{content:"";position:absolute;left:calc(-1.4rem - 8px);top:1.3rem;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
+#up{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:7}
+#boot{position:fixed;inset:0;z-index:9;background:#02040c;color:#39ff88;padding:18vh 8vw;white-space:pre-wrap;cursor:pointer;transition:transform .7s cubic-bezier(.7,0,.2,1)}
+#boot.gone{transform:translateY(-100%);pointer-events:none}
+[hidden]{display:none!important}
+@keyframes glitch{0%,92%,100%{transform:none}94%{transform:translateX(-5px) skewX(8deg);text-shadow:5px 0 var(--b)}97%{transform:translateX(4px);text-shadow:-5px 0 var(--c)}}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes blink{50%{opacity:0}}@keyframes flow{to{stroke-dashoffset:-12}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* gallery art direction */
+body{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+h1,h2,#q{font-family:Fraunces,Georgia,serif}
+h1{font-size:clamp(3.4rem,13vw,7.5rem);line-height:.88;font-weight:300;letter-spacing:-.03em;color:var(--ink);text-shadow:none;animation:none}
+h1 em{display:block;font-weight:800;color:var(--b);padding-left:.5em}
+h2{font-size:clamp(2rem,7vw,3.6rem);font-style:italic;font-weight:300;color:var(--ink);margin:4rem 0 1.2rem}
+h2::after{content:"";display:block;height:14px;margin-top:.5rem;background:repeating-radial-gradient(circle at 50% 160%,transparent 0 5px,var(--b) 5px 6px);background-size:44px 14px;opacity:.8}
+.box{border:1px solid color-mix(in srgb,var(--ink) 55%,transparent);border-radius:2px;box-shadow:8px 8px 0 color-mix(in srgb,var(--a) 22%,transparent)}
+button,.cta,input[type=text]{border-radius:999px}
+.cards>article.box:nth-child(odd){rotate:-.8deg}.cards>article.box:nth-child(even){rotate:.8deg}
+.art{height:10rem;padding:.6rem;border:1px solid var(--a);background:repeating-radial-gradient(circle at 20% 120%,transparent 0 11px,color-mix(in srgb,var(--a) 20%,transparent) 11px 12px)}
+.portrait{margin:0;justify-self:center;width:min(24rem,100%);padding:14px 14px 10px;border:1px solid var(--ink);outline:6px double color-mix(in srgb,var(--ink) 45%,transparent);outline-offset:6px;background:var(--card);rotate:1.2deg}
+#print{display:block;width:100%;aspect-ratio:9/11}
+.portrait figcaption{font-size:.8rem;margin-top:.5rem;display:grid;gap:.4rem}
+@media (max-width:30rem){.portrait{width:calc(100% - 24px)}}
+
+/* hacker mode */
+:root[data-theme=hacker] h1,:root[data-theme=hacker] h2,:root[data-theme=hacker] #q{font-family:"IBM Plex Mono",ui-monospace,monospace;font-style:normal}
+:root[data-theme=hacker] h1{font-weight:600;font-size:clamp(2.8rem,10vw,5.6rem);text-shadow:0 0 16px var(--a);animation:glitch 4s infinite}
+:root[data-theme=hacker] h1 em{font-style:normal;padding:0}
+:root[data-theme=hacker] h2{font-size:clamp(1.6rem,5vw,2.4rem);font-weight:600;text-shadow:0 0 10px var(--a)}
+:root[data-theme=hacker] h2::before{content:"// ";color:var(--b)}
+:root[data-theme=hacker] :is(.box,.portrait,button,.cta,input[type=text]){border-radius:0}
+:root[data-theme=hacker] body::after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,#0004 2px 3px)}
+.portrait .frame{position:relative;overflow:hidden}
+.portrait .frame::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--c);box-shadow:0 0 14px 4px var(--c);animation:scanline 3.5s ease-in-out infinite alternate}
+@keyframes scanline{to{top:calc(100% - 2px)}}
+#vault-in{max-width:12rem;letter-spacing:.5em;text-align:center}
+.spark{position:fixed;z-index:15;pointer-events:none;color:var(--c);font-weight:700;animation:spark .7s ease-out forwards}
+@keyframes spark{to{opacity:0;translate:var(--x) var(--y)}}
+</style>
+</head>
+<body>
+<div id="boot" hidden></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<nav><a id="brand" href="#home">&gt;_ Nandini</a><div id="links"></div><button id="snd" aria-pressed="false">♪ off</button><button id="lang"></button><button id="theme"></button><div id="bar"></div></nav>
+<main id="app"></main>
+<button id="up" aria-label="Back to top">▲</button>
+<script>
+const $=id=>document.getElementById(id);
+const all=s=>document.querySelectorAll(s);
+const store=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch{return null}};
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const THEMES=["hacker","neon","cyanotype","riso"];
+let L=(store("lang")||navigator.language||"en").startsWith("de")?1:0;
+let T=THEMES.includes(store("look"))?store("look"):"hacker";
+const t=(en,de)=>L?de:en;
+const link=(u,x)=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${x}</a>`;
+const gh="https://github.com/nandinikhatri-error/";
+
+/* ---------- content ---------- */
+const art=[
+ `<circle cx="160" cy="30" r="14"/><path d="M160 44v18M70 78V62h180v16M160 62v16"/><rect x="45" y="78" width="50" height="30" rx="5"/><rect x="135" y="78" width="50" height="30" rx="5" stroke="var(--c)"/><rect x="225" y="78" width="50" height="30" rx="5"/><path class="flow" stroke="var(--b)" d="M70 118h180"/>`,
+ `<path d="M160 8l55 20v35c0 32-25 50-55 58-30-8-55-26-55-58V28Z"/><path d="M137 64l16 16 32-34" stroke="var(--c)" stroke-width="5"/><circle class="flow" cx="160" cy="64" r="60" stroke="var(--b)" opacity=".6"/>`,
+ `<rect x="90" y="15" width="140" height="100" rx="8"/><path d="M95 105l40-45 30 30 22-22 38 37"/><circle cx="200" cy="42" r="10"/><g stroke="none" fill="var(--c)" font-size="13"><text x="30" y="50">0110</text><text class="blink" x="30" y="75">1001</text><text x="255" y="65">key</text></g><path class="flow" stroke="var(--b)" d="M65 62h60"/>`,
+ `<path d="M60 20h60l25 25v70H60Z M120 20v25h25"/><path class="flow" stroke="var(--b)" d="M150 70h50"/><circle cx="235" cy="62" r="30"/><path d="M256 84l24 24" stroke-width="6"/><path d="M220 62h30M235 47v30" stroke="var(--c)"/>`];
+const svgArt=i=>`<svg class="art" viewBox="0 0 320 130" aria-hidden="true">${art[i]}</svg>`;
+const projects=[
+ ["Nordstern GmbH: IAM lab (simulated)","Nordstern GmbH: IAM-Labor (simuliert)","Bash and CSV user lookup and access auditing, joiner/mover/leaver processes and role-based access control.","Benutzersuche und Zugriffsprüfung mit Bash und CSV, Eintritts-, Wechsel- und Austrittsprozesse sowie rollenbasierte Zugriffskontrolle.",["IAM","Bash","RBAC"],gh+"nordstern-iam-identity-security"],
+ ["Microsoft Entra ID security lab","Microsoft-Entra-ID-Sicherheitslabor","User lifecycle, security groups, MFA, Temporary Access Pass and log review in a fictional company.","Benutzerlebenszyklus, Sicherheitsgruppen, MFA, Temporary Access Pass und Protokollprüfung in einem fiktiven Unternehmen.",["IAM","Entra ID","MFA"],gh+"microsoft-entra-id-identity-security-lab"],
+ ["SteganoVault","SteganoVault","An AI-inspired tool that hides encrypted messages inside images.","Ein KI-inspiriertes Tool, das verschlüsselte Nachrichten in Bildern versteckt.",["Steganography"],"https://steganovault.lovable.app"],
+ ["Flamingo Decryptor Pro","Flamingo Decryptor Pro","File decryption, extraction and carving for cryptography and steganography files.","Entschlüsselung, Extraktion und Carving für Kryptografie- und Steganografie-Dateien.",["Steganography","Cryptography"],"https://flamingodecryptorpro.atoms.world"]];
+const tools=[["Kali Linux","Learned during my internship at Zeetron Networks.","Im Praktikum bei Zeetron Networks gelernt."],["Entra ID","Users, groups, MFA and audit logs in my lab.","Benutzer, Gruppen, MFA und Audit-Protokolle im Labor."],["Bash","Automated user lookup and access auditing.","Benutzersuche und Zugriffsprüfung automatisiert."],["Git + GitHub","Where my lab projects are published.","Dort sind meine Laborprojekte veröffentlicht."],["Unix shell","Studied in my BCA degree.","Teil meines BCA-Studiums."],["macOS","Environment for my Nordstern lab.","Umgebung für mein Nordstern-Labor."]];
+const quiz=[
+ [1,"“Your account closes in 1 hour. Send us your password.”","„Ihr Konto wird in 1 Stunde gesperrt. Senden Sie uns Ihr Passwort.“","Urgency plus a password request.","Zeitdruck und Frage nach dem Passwort."],
+ [0,"You open your bank’s site from your own bookmark.","Du öffnest die Bankseite über dein eigenes Lesezeichen.","A saved bookmark avoids links in messages.","Ein Lesezeichen umgeht Links aus Nachrichten."],
+ [1,"An MFA prompt appears although you are not signing in.","Eine MFA-Anfrage erscheint, obwohl du dich nicht anmeldest.","Deny it and report it: someone may have your password.","Ablehnen und melden: Jemand kennt vielleicht dein Passwort."],
+ [1,"A link shows paypa1.com.","Ein Link zeigt paypa1.com.","The number 1 imitates the letter l.","Die Ziffer 1 imitiert den Buchstaben l."],
+ [1,"Your “boss” emails from a private address and asks for gift cards today.","Dein „Chef“ schreibt von einer privaten Adresse und will heute Geschenkkarten.","Check through a known channel before doing anything.","Erst über einen bekannten Weg nachfragen."],
+ [0,"IT announces maintenance on the intranet and asks you to do nothing.","Die IT kündigt im Intranet eine Wartung an und du sollst nichts tun.","No link, no request, official channel.","Kein Link, keine Aufforderung, offizieller Kanal."]];
+
+let rain=false;
+/* ---------- state kept across language changes ---------- */
+let qi=0,score=0,picked=null,skill="All",stage=0,forgot=false,audited=false,termLog=null,hist=[],hi=0,typer,seen,spy;
+
+function render(){
+ const values={};all("#app input").forEach(i=>values[i.id]=i.type==="checkbox"?i.checked:i.value);
+ document.documentElement.lang=t("en","de");
+ $("lang").textContent=t("Deutsch","English");
+ const menu=[["home",t("Home","Start")],["about",t("About","Über mich")],["iam",t("IAM demo","IAM-Demo")],["work",t("Projects","Projekte")],["lab",t("Terminal","Terminal")],["stegsec",t("Hide text","Verstecken")],["game",t("Game","Spiel")],["vault",t("Vault","Tresor")],["tools",t("Tools","Werkzeuge")],["kali","Kali"],["journey",t("Journey","Werdegang")],["contact",t("Contact","Kontakt")]];
+ $("links").innerHTML=menu.map(m=>`<a href="#${m[0]}">${m[1]}</a>`).join("");
+ $("app").innerHTML=`
+<header class="hero" id="home"><div><p>${t("Hello, I’m","Hallo, ich bin")}</p><h1>Nandini <em>Khatri</em></h1><p id="type"></p>
+ <div class="row"><a class="cta" href="#work">${t("See my work","Meine Projekte")}</a><button data-say="1">${t("Hear hello","Begrüßung hören")}</button></div></div>
+ <figure class="portrait"><div class="frame"><canvas id="print" role="img" aria-label="${t("Generative line art made from a name","Generative Linienkunst aus einem Namen")}"></canvas></div>
+ <figcaption><span>${t("Identity No. 1, drawn by code. Type your name for your own print.","Identität Nr. 1, von Code gezeichnet. Gib deinen Namen ein.")}</span><input type="text" id="who" maxlength="30" value="Nandini Khatri" aria-label="${t("Name for the artwork","Name für das Kunstwerk")}"><small>${t("Artwork only, not a real fingerprint.","Nur Kunst, kein echter Fingerabdruck.")}</small></figcaption></figure></header>
+
+<section id="about"><h2>${t("What I do","Was ich mache")}</h2><div class="cards">
+ <div class="box tilt">${svgArt(0)}<b>${t("Manage identities","Identitäten verwalten")}</b><p>${t("Users, groups, roles and MFA in lab environments.","Benutzer, Gruppen, Rollen und MFA in Laborumgebungen.")}</p></div>
+ <div class="box tilt">${svgArt(3)}<b>${t("Audit access","Zugriffe prüfen")}</b><p>${t("Review logs and check accounts with Bash.","Protokolle prüfen und Konten mit Bash kontrollieren.")}</p></div>
+ <div class="box tilt">${svgArt(2)}<b>${t("Build security tools","Sicherheitstools bauen")}</b><p>${t("Web projects around steganography and file analysis.","Webprojekte rund um Steganografie und Dateianalyse.")}</p></div></div>
+ <h2>${t("For German employers","Für deutsche Arbeitgeber")}</h2><div class="box">
+ <p><b>${t("Target role","Wunschposition")}:</b> Junior IAM / Cyber Security Analyst</p>
+ <p><b>${t("Degree","Abschluss")}:</b> BCA (2026). ${t("In anabin, the university is listed as H+ and the three-year BCA is rated equivalent to a German three-year Bachelor.","In anabin ist die Universität mit H+ geführt; der dreijährige BCA ist als „entspricht“ einem deutschen dreijährigen Bachelor eingestuft.")}</p>
+ <p><b>${t("German","Deutsch")}:</b> ${t("A2 course completed at Goethe-Institut Bangalore (160 units), exam not yet taken. Working towards B1.","A2-Kurs am Goethe-Institut Bangalore absolviert (160 Unterrichtseinheiten), Prüfung noch offen. Ziel: B1.")}</p></div></section>
+
+<section id="iam"><h2>${t("Live demo: joiner, mover, leaver","Live-Demo: Eintritt, Wechsel, Austritt")}</h2>
+ <p>${t("Follow a fictional employee, Alex, and watch access change. Then run an audit.","Begleite die fiktive Person Alex und sieh, wie sich Zugriffe ändern. Danach: Audit.")}</p>
+ <div class="box"><svg id="iam-svg" viewBox="0 0 360 230" role="img" aria-label="${t("Access diagram","Zugriffsdiagramm")}"></svg>
+ <div class="row"><button data-stage="1">1. ${t("Join Marketing","Eintritt Marketing")}</button><button data-stage="2">2. ${t("Move to Finance","Wechsel zu Finanzen")}</button><button data-stage="3">3. ${t("Leave","Austritt")}</button><button data-audit="1">Audit</button><button data-stage="0">↺</button></div>
+ <label><input type="checkbox" id="forgot"> ${t("Forget to remove old access (a common mistake)","Alte Rechte nicht entfernen (häufiger Fehler)")}</label>
+ <output id="iam-out" aria-live="polite"></output></div></section>
+
+<section id="work"><h2>${t("Projects","Projekte")}</h2><div class="row">${["All",...new Set(projects.flatMap(p=>p[4]))].map(s=>`<button data-skill="${s}">${s==="All"?t("All","Alle"):s}</button>`).join("")}</div><div class="cards">
+ ${projects.map((p,i)=>`<article class="box tilt" data-skills="${p[4].join("|")}">${svgArt(i)}<b>${p[L]}</b><details><summary>${t("Details","Details")}</summary><p>${p[2+L]}</p></details><p>${p[4].join(" · ")}</p>${link(p[5],t("Open project","Projekt öffnen")+" ↗")}</article>`).join("")}</div></section>
+
+<section id="lab"><h2>${t("Try my terminal","Teste mein Terminal")}</h2><div class="box"><div class="term-top"><i></i><i></i><i></i></div>
+ <div id="out" class="log" aria-live="polite"></div><input id="cmd" aria-label="Terminal" placeholder="$ help" autocapitalize="off" autocomplete="off" spellcheck="false">
+ <div class="row">${["help","whoami","about","projects","skills","scan","hack","contact"].map(c=>`<button data-cmd="${c}">${c}</button>`).join("")}</div>
+ <small>${t("↑ ↓ for history, Tab to complete.","↑ ↓ für den Verlauf, Tab zum Vervollständigen.")}</small></div>
+ <h2>${t("Security toolbox","Werkzeugkasten")}</h2><div class="row">${tools.map((x,i)=>`<button data-tool="${i}">⬢ ${x[0]}</button>`).join("")}</div><p id="info" aria-live="polite">${t("Tap a tool.","Tippe auf ein Werkzeug.")}</p></section>
+
+<section id="stegsec"><h2>${t("Hide a message in a picture","Verstecke eine Nachricht im Bild")}</h2>
+ <p>${t("A small demo of least-significant-bit steganography. No encryption here, and it is separate from SteganoVault.","Kleine Demo zur LSB-Steganografie. Ohne Verschlüsselung und unabhängig von SteganoVault.")}</p>
+ <div class="box"><canvas id="stego" width="120" height="70"></canvas>
+ <div class="row"><input type="text" id="secret" maxlength="80" value="Hello Nandini" aria-label="${t("Secret message","Geheime Nachricht")}"><button data-steg="hide">${t("Hide","Verstecken")}</button><button data-steg="show">${t("Reveal","Auslesen")}</button><button data-steg="map">${t("Show changed pixels","Geänderte Pixel zeigen")}</button></div>
+ <output id="steg-out" aria-live="polite"></output></div></section>
+
+<section id="game"><h2>${t("Game: phishing or safe?","Spiel: Phishing oder sicher?")}</h2><div class="box"><progress id="prog" max="${quiz.length}" value="0"></progress><p id="q"></p><div class="row"><button data-ans="1">Phishing</button><button data-ans="0">${t("Looks safe","Wirkt sicher")}</button></div><p id="fb" aria-live="polite"></p><button data-next="1" id="next" hidden></button></div></section>
+
+<section id="vault"><h2>${t("Crack the vault","Knack den Tresor")}</h2><div class="box"><p>${t("A puzzle, not real hacking. Guess the 4 different digits in 8 tries. HIT means right digit, right place. NEAR means right digit, wrong place.","Ein Rätsel, kein echtes Hacking. Errate 4 verschiedene Ziffern in 8 Versuchen. TREFFER: richtige Ziffer am richtigen Platz. NAH: richtige Ziffer am falschen Platz.")}</p>
+ <div class="row"><input type="text" id="vault-in" inputmode="numeric" maxlength="4" placeholder="0000" autocomplete="off" aria-label="${t("Your 4 digit guess","Dein 4-stelliger Tipp")}"><button data-vault="try">${t("Break in","Öffnen")}</button><button data-vault="new">${t("New code","Neuer Code")}</button></div><output id="vault-log" class="log" aria-live="polite"></output></div></section>
+
+<section id="tools"><h2>${t("Mini tools","Mini-Tools")}</h2><p>${t("Everything runs in your browser. Don’t enter real passwords.","Alles läuft in deinem Browser. Gib keine echten Passwörter ein.")}</p><div class="cards">${[
+ ["pw",t("Password strength","Passwortstärke"),"Test-Passw0rd!"],["gen",t("Password generator (length 12–64)","Passwortgenerator (Länge 12–64)"),"16"],["hash","SHA-256 Hash","hello"],["b64",t("Base64 encode / decode","Base64 kodieren / dekodieren"),"hello"],["rot","ROT13 Cipher","secret"],["ip",t("IPv4 inspector","IPv4-Prüfer"),"192.168.1.10/24"],["url",t("Link checker","Link-Prüfer"),"http://login.example.com@192.0.2.1"]
+].map(x=>`<div class="box"><b>${x[1]}</b><input type="text" id="i-${x[0]}" aria-label="${x[1]}" value="${x[2]}">${x[0]==="pw"?`<meter id="meter" min="0" max="4" low="2" high="3" optimum="4" value="0"></meter>`:""}<div class="row"><button data-run="${x[0]}">${x[0]==="b64"?t("Encode","Kodieren"):t("Run","Start")}</button>${x[0]==="b64"?`<button data-run="dec">${t("Decode","Dekodieren")}</button>`:""}<button data-copy="o-${x[0]}">${t("Copy","Kopieren")}</button></div><output id="o-${x[0]}" aria-live="polite"></output></div>`).join("")}</div></section>
+
+<section id="kali"><h2>${t("Kali tools to know","Wichtige Kali-Tools")}</h2><p>${t("What each tool is for. Use them only on systems you have permission to test.","Wofür jedes Tool dient. Nur an Systemen mit ausdrücklicher Erlaubnis einsetzen.")}</p><div class="cards">${[
+ ["Nmap","Maps hosts and open ports.","Erfasst Hosts und offene Ports."],["Wireshark","Analyses network traffic.","Analysiert Netzwerkverkehr."],["Burp Suite","Tests web application security.","Prüft die Sicherheit von Webanwendungen."],["Metasploit","Framework for authorised penetration tests.","Framework für autorisierte Penetrationstests."],["John the Ripper","Audits password strength.","Prüft die Passwortstärke."],["Autopsy","Digital forensics on disk images.","Digitale Forensik an Datenträgerabbildern."]
+].map(x=>`<details class="box"><summary>⌘ ${x[0]}</summary><p>${x[1+L]}</p></details>`).join("")}</div></section>
+
+<section id="journey"><h2>${t("My journey","Mein Werdegang")}</h2><div class="time">
+ <div class="box"><b>${t("Social Media Marketing Intern","Praktikum Social-Media-Marketing")}</b>, Viralsetu (01–04/2026)<br>${link("https://akahani-calm-space.lovable.app",t("Akahani website preview","Website-Vorschau für Akahani"))}</div>
+ <div class="box"><b>Campus Ambassador</b>, LaunchED Global (10/2025 – 02/2026)</div>
+ <div class="box"><b>${t("Cyber Security Specialist Intern","Praktikum Cybersicherheit")}</b>, Zeetron Networks (06–07/2025)<br>${t("Kali Linux, security tools and ethical hacking.","Kali Linux, Sicherheitstools und Ethical Hacking.")}</div></div>
+ <h2>${t("Certifications and education","Zertifikate und Ausbildung")}</h2><div class="cards">
+ <div class="box">Certified Ethical Hacker (C|EH), EC-Council, 2026<br>NPTEL / IIT Kanpur, Cyber Security, Elite 82%<br>Palo Alto Networks Cybersecurity Practitioner<br>Tata (Forage) IAM Job Simulation, 2025</div>
+ <div class="box">BCA, RNB Global University, 2023–2026, CGPA 7.62/10<br>${t("Hindi (mother tongue), English (degree language), German (A2 course attended, exam not yet taken)","Hindi (Muttersprache), Englisch (Studiensprache), Deutsch (A2-Kurs besucht, Prüfung noch offen)")}</div></div></section>
+
+<section id="contact"><h2>${t("Let’s work together","Lass uns zusammenarbeiten")}</h2><div class="box"><p><a href="mailto:nandinikhatri2226@gmail.com">nandinikhatri2226@gmail.com</a> <span id="mail" hidden>nandinikhatri2226@gmail.com</span><button data-copy="mail">${t("Copy","Kopieren")}</button></p><p>${link("https://in.linkedin.com/in/nandini-khatri-4331092b5","LinkedIn")} · ${link(gh,"GitHub")} · ${link("https://myagiblog.vercel.app",t("Blog","Blog (Englisch)"))}</p></div></section>`;
+
+ for(const [id,v] of Object.entries(values)){const el=$(id);if(el)el[el.type==="checkbox"?"checked":"value"]=v}
+ $("out").textContent=termLog??t("[INFO] 1 curious visitor found\n[OK] Access granted. Type help.","[INFO] 1 neugieriger Besuch gefunden\n[OK] Zugriff gewährt. Tippe help.");
+ $("cmd").onkeydown=termKeys;
+ $("forgot").onchange=e=>{forgot=e.target.checked;audited=false;drawIAM()};
+ $("i-pw").oninput=()=>use("pw");
+ all("#tools input").forEach(i=>i.onkeydown=e=>{if(e.key==="Enter")use(i.id.slice(2))});
+ $("who").oninput=portrait;portrait();typeLine();ask();drawIAM();filter();stegInit();use("pw");theme();observe();drawVault();decryptOnView();
+ $("vault-in").onkeydown=e=>{if(e.key==="Enter")guess()};
+}
+
+function typeLine(){
+ const full=t("> Junior cyber security and IAM candidate_","> Bewerberin für Cybersicherheit und IAM_");
+ let n=calm?full.length:0;clearInterval(typer);$("type").textContent=full.slice(0,n);
+ if(!calm)typer=setInterval(()=>{$("type").textContent=full.slice(0,++n);if(n>=full.length)clearInterval(typer)},40);
+}
+function observe(){
+ seen?.disconnect();spy?.disconnect();
+ if(!window.IntersectionObserver)return;
+ spy=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;all("#links a").forEach(a=>{const on=a.hash==="#"+e.target.id;a.toggleAttribute("aria-current",on);if(on){const l=$("links");l.scrollTo({left:a.offsetLeft-l.offsetLeft-l.clientWidth/3})}})}),{rootMargin:"-40% 0px -55% 0px"});
+ all("#app>header,#app>section").forEach(x=>spy.observe(x));
+ if(calm)return;
+ seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove("pre");seen.unobserve(e.target)}}));
+ all("#app .box").forEach(e=>{if(e.getBoundingClientRect().top>innerHeight){e.classList.add("pre");seen.observe(e)}});
+}
+function theme(){
+ if(document.documentElement.dataset.theme!==T)rain=T==="hacker";
+ document.documentElement.dataset.theme=T;
+ $("theme").textContent=t("Theme: ","Design: ")+T;
+ readColors();if($("print"))portrait();if(calm)draw(0);
+}
+
+/* ---------- IAM demo ---------- */
+const apps=[["Email","E-Mail"],["Marketing","Marketing"],["Finance","Finanzen"],["MFA","MFA"]];
+function access(){
+ if(stage===1)return[0,1,3];
+ if(stage===2)return forgot?[0,1,2,3]:[0,2,3];
+ if(stage===3)return forgot?[0,1,2]:[];
+ return[];
+}
+function drawIAM(){
+ const on=access(),off=stage===3&&!forgot;
+ $("iam-svg").innerHTML=apps.map((a,i)=>{const y=12+i*56,has=on.includes(i),stale=has&&((stage===2&&i===1)||stage===3),col=stale?"var(--bad)":has?"var(--c)":"var(--a)";
+  return `<path d="M86 115C160 115 170 ${y+18} 236 ${y+18}" fill="none" stroke="${col}" stroke-width="2.5" ${has?'class="flow"':'opacity=".12"'}/><rect x="236" y="${y}" width="116" height="36" rx="8" fill="var(--card)" stroke="${col}" stroke-width="2"/><text x="294" y="${y+23}" text-anchor="middle">${a[L]}</text>`}).join("")
+  +`<g fill="none" stroke="${off?"var(--bad)":"var(--a)"}" stroke-width="3" opacity="${stage?1:.35}"><circle cx="46" cy="95" r="18"/><path d="M14 152c0-48 64-48 64 0Z"/></g><text x="46" y="174" text-anchor="middle">Alex</text><text x="46" y="192" text-anchor="middle">${[t("not hired","noch nicht da"),"Marketing",t("Finance","Finanzen"),t("left","ausgetreten")][stage]}</text>`;
+ const msg=[t("Press step 1 to onboard Alex.","Starte mit Schritt 1."),
+  t("Joiner: account created, MFA registered, role-based groups assigned.","Eintritt: Konto angelegt, MFA registriert, rollenbasierte Gruppen zugewiesen."),
+  t("Mover: Finance access granted.","Wechsel: Finanzzugriff erteilt."),
+  t("Leaver: offboarding run.","Austritt: Offboarding durchgeführt.")][stage];
+ let audit="";
+ if(audited){
+  if(forgot&&stage===2)audit=t("AUDIT FAILED: Marketing access was never removed (privilege creep).","AUDIT FEHLGESCHLAGEN: Marketing-Zugriff wurde nie entfernt (Rechteanhäufung).");
+  else if(forgot&&stage===3)audit=t("AUDIT FAILED: an ex-employee still has access (orphaned account).","AUDIT FEHLGESCHLAGEN: Ehemalige Person hat noch Zugriff (verwaistes Konto).");
+  else audit=t("AUDIT PASSED: access matches the current role.","AUDIT BESTANDEN: Zugriffe passen zur aktuellen Rolle.");
+ }
+ $("iam-out").textContent=msg+(audit?"\n"+audit:"");
+}
+
+/* ---------- project filter, quiz, terminal ---------- */
+function filter(){
+ all("[data-skill]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.skill===skill));
+ all("article[data-skills]").forEach(p=>{const hit=p.dataset.skills.split("|").includes(skill);p.classList.toggle("match",hit);p.classList.toggle("dim",skill!=="All"&&!hit)});
+}
+function ask(){
+ const done=qi>=quiz.length,answered=picked!==null;
+ $("prog").value=qi+(answered?1:0);
+ $("q").textContent=done?t("Finished! Score: ","Fertig! Punkte: ")+score+"/"+quiz.length+(score===quiz.length?"":""):`${qi+1}/${quiz.length}: ${quiz[qi][1+L]}`;
+ $("fb").textContent=answered&&!done?(picked===quiz[qi][0]?""+t("Correct. ","Richtig. "):""+t("Not quite. ","Nicht ganz. "))+quiz[qi][3+L]:"";
+ all("[data-ans]").forEach(b=>{b.hidden=done;b.disabled=answered});
+ $("next").hidden=!done&&!answered;
+ $("next").textContent=done?t("Play again","Neu starten"):qi===quiz.length-1?t("See score","Ergebnis"):t("Next","Weiter");
+}
+const commands=["help","about","projects","skills","scan","contact","whoami","hack","theme","matrix","clear"];
+function run(v){
+ const c=v.trim().toLowerCase();if(!c)return;
+ hist.push(c);hi=hist.length;
+ if(c.startsWith("name ")){const who=v.trim().slice(5).trim().slice(0,30);$("who").value=who;portrait();$("out").textContent+=`\n$ name ${who}\n`+t("Print redrawn. Scroll to the top to see it.","Neu gezeichnet. Oben ansehen.");termLog=$("out").textContent;$("out").scrollTop=1e6;return}
+ if(c==="hack")$("vault").scrollIntoView({behavior:calm?"auto":"smooth"});
+ if(c==="clear"){termLog="";$("out").textContent="";return}
+ if(c==="theme")$("theme").click();
+ if(c==="matrix")rain=!rain;
+ const r={help:commands.join(", ")+", name <text>",whoami:t("guest (read-only, welcome)","Gast (nur Lesen, willkommen)"),hack:t("Opening the vault puzzle.","Tresor-Rätsel wird geöffnet."),about:t("BCA graduate looking for a junior cyber security or IAM role.","BCA-Absolventin auf der Suche nach einer Einstiegsstelle in Cybersicherheit oder IAM."),projects:projects.map(p=>"• "+p[L]).join("\n"),skills:tools.map(x=>x[0]).join(", "),scan:"[##########] 100%\n"+t(`${projects.length} projects found. 0 boring ones.`,`${projects.length} Projekte gefunden. 0 langweilige.`),contact:"nandinikhatri2226@gmail.com",theme:t("Theme changed.","Design geändert."),matrix:rain?t("Matrix rain on.","Matrix-Regen an."):t("Matrix rain off.","Matrix-Regen aus.")};
+ $("out").textContent+=`\n$ ${c}\n${Object.hasOwn(r,c)?r[c]:t("ERROR: command not found","FEHLER: Befehl nicht gefunden")}`;
+ termLog=$("out").textContent;$("out").scrollTop=1e6;
+}
+function termKeys(e){
+ const i=e.target;
+ if(e.key==="Enter"){run(i.value);i.value=""}
+ else if(e.key==="ArrowUp"||e.key==="ArrowDown"){e.preventDefault();hi=Math.max(0,Math.min(hist.length,hi+(e.key==="ArrowUp"?-1:1)));i.value=hist[hi]||""}
+ else if(e.key==="Tab"&&i.value&&!e.shiftKey){const m=commands.find(c=>c.startsWith(i.value.toLowerCase()));if(m&&m!==i.value){e.preventDefault();i.value=m}}
+}
+
+/* ---------- vault puzzle ---------- */
+let code,tries=[],vaultErr=false;
+function newCode(){const d=[..."0123456789"];code="";for(let i=0;i<4;i++)code+=d.splice(Math.floor(Math.random()*d.length),1)[0];tries=[];vaultErr=false}
+newCode();
+function guess(){
+ const v=$("vault-in").value.trim(),over=tries.length>=8||tries.some(x=>x[1]===4);if(over)return;
+ vaultErr=!/^\d{4}$/.test(v)||new Set(v).size<4;
+ if(!vaultErr){const hit=[...v].filter((c,i)=>c===code[i]).length;tries.push([v,hit,[...v].filter(c=>code.includes(c)).length-hit]);$("vault-in").value=""}
+ drawVault();
+}
+function drawVault(){
+ const lines=tries.map(([v,h,n],i)=>`[${i+1}/8] ${v}  ${t("HIT","TREFFER")} ${h}  ${t("NEAR","NAH")} ${n}`);
+ if(tries.some(x=>x[1]===4))lines.push(t("ACCESS GRANTED. Vault open.","ZUGRIFF GEWÄHRT. Tresor offen."));
+ else if(tries.length>=8)lines.push(t("LOCKED OUT. The code was ","GESPERRT. Der Code war ")+code+".");
+ if(vaultErr)lines.push(t("ERROR: enter 4 different digits.","FEHLER: Gib 4 verschiedene Ziffern ein."));
+ $("vault-log").textContent=lines.join("\n");$("vault-log").scrollTop=1e6;
+}
+
+/* ---------- decrypt effect ---------- */
+function decrypt(el){
+ if(calm)return;const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;
+ while(n=w.nextNode()){const node=n,final=node.orig??(node.orig=node.textContent);let f=0;clearInterval(node.timer);
+  node.timer=setInterval(()=>{f+=final.length/18;node.textContent=[...final].map((c,i)=>i<f||c===" "?c:"01#$%&/<>*"[Math.random()*11|0]).join("");if(f>=final.length){node.textContent=final;clearInterval(node.timer)}},35)}
+}
+let reveal;
+function decryptOnView(){
+ reveal?.disconnect();if(calm||!window.IntersectionObserver)return;
+ reveal=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){decrypt(e.target);reveal.unobserve(e.target)}}));
+ all("#app h1,#app h2").forEach(h=>reveal.observe(h));
+}
+
+/* ---------- steganography demo ---------- */
+let clean,hidden;
+const ctx=()=>$("stego").getContext("2d",{willReadFrequently:true});
+function stegInit(){
+ const g=ctx(),gr=g.createLinearGradient(0,0,0,70);gr.addColorStop(0,"#16205a");gr.addColorStop(1,"#ff7ab8");
+ g.fillStyle=gr;g.fillRect(0,0,120,70);g.fillStyle="#ffe27a";g.beginPath();g.arc(85,28,11,0,7);g.fill();
+ g.fillStyle="#0b1030";g.beginPath();g.moveTo(0,70);g.lineTo(30,35);g.lineTo(55,58);g.lineTo(80,42);g.lineTo(120,70);g.fill();
+ clean=g.getImageData(0,0,120,70);hidden=null;
+}
+function steg(mode){
+ const g=ctx(),o=$("steg-out");
+ if(mode==="hide"){
+  const bytes=new TextEncoder().encode($("secret").value),data=[bytes.length>>8,bytes.length&255,...bytes];
+  const img=new ImageData(new Uint8ClampedArray(clean.data),120,70);
+  data.forEach((b,i)=>{for(let k=0;k<8;k++){const p=(i*8+k)*4;img.data[p]=(img.data[p]&254)|((b>>(7-k))&1)}});
+  hidden=img;g.putImageData(img,0,0);
+  o.textContent=t(`Hidden ${bytes.length} bytes. The picture looks the same.`,`${bytes.length} Bytes versteckt. Das Bild sieht gleich aus.`);return;
+ }
+ if(!hidden){o.textContent=t("Press Hide first.","Drücke zuerst „Verstecken“.");return}
+ if(mode==="show"){
+  const byte=i=>{let b=0;for(let k=0;k<8;k++)b=b<<1|(hidden.data[(i*8+k)*4]&1);return b};
+  const n=byte(0)<<8|byte(1);g.putImageData(hidden,0,0);
+  o.textContent=t("Found: ","Gefunden: ")+new TextDecoder().decode(Uint8Array.from({length:n},(_,i)=>byte(i+2)));return;
+ }
+ const img=new ImageData(new Uint8ClampedArray(hidden.data),120,70);let changed=0;
+ for(let p=0;p<img.data.length;p+=4)if(hidden.data[p]!==clean.data[p]){changed++;img.data.set([0,255,120,255],p)}
+ g.putImageData(img,0,0);o.textContent=t(`${changed} pixels changed, each by just 1 step of red (shown in green).`,`${changed} Pixel geändert, jeweils nur um 1 Rotstufe (grün markiert).`);
+}
+
+/* ---------- mini tools ---------- */
+async function use(k){
+ const id=k==="dec"?"b64":k,v=$("i-"+id).value;let r="";
+ try{
+  if(k==="pw"){const n=[/[a-z]/,/[A-Z]/,/\d/,/[^A-Za-z0-9]/].filter(x=>x.test(v)).length;
+   const common=/passw[o0]rd|qwerty|123456|letmein|admin/i.test(v);
+   const s=!v?0:common?1:v.length>=15&&n>=3?4:v.length>=10&&n>=3?3:1;
+   $("meter").value=s;
+   r=[t("Empty","Leer"),t("Weak","Schwach"),"",t("Medium","Mittel"),t("Strong","Stark")][s]+` (${v.length} ${t("characters; rough check only","Zeichen; nur grobe Prüfung")})`+(common?"\n"+t("Contains a very common password pattern.","Enthält ein sehr häufiges Passwortmuster."):"")}
+  if(k==="gen"){const c="abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789!@#$%*?",n=Number(v.trim()),max=256-256%c.length;
+   if(!/^\d+$/.test(v.trim())||n<12||n>64)r=t("ERROR: enter a whole number from 12 to 64.","FEHLER: Gib eine ganze Zahl von 12 bis 64 ein.");
+   else while(r.length<n){const x=crypto.getRandomValues(new Uint8Array(1))[0];if(x<max)r+=c[x%c.length]}}
+  if(k==="hash"){if(!crypto.subtle)r=t("Hashing needs HTTPS or a local file.","Hashing braucht HTTPS oder eine lokale Datei.");
+   else r=[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v)))].map(x=>x.toString(16).padStart(2,"0")).join("")}
+  if(k==="b64")r=btoa(Array.from(new TextEncoder().encode(v),b=>String.fromCharCode(b)).join(""));
+  if(k==="dec")r=new TextDecoder("utf-8",{fatal:true}).decode(Uint8Array.from(atob(v.trim()),c=>c.charCodeAt(0)));
+  if(k==="rot")r=v.replace(/[a-z]/gi,c=>{const b=c<="Z"?65:97;return String.fromCharCode((c.charCodeAt(0)-b+13)%26+b)});
+  if(k==="ip"){const m=v.trim().match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})(?:\/(\d{1,2}))?$/);if(!m||m.slice(1,5).some(x=>+x>255)||+m[5]>32)throw 0;
+   const a=+m[1],b=+m[2],p=m[5]===undefined?32:+m[5],priv=a===10||(a===172&&b>=16&&b<32)||(a===192&&b===168);
+   r=(a===127?"Loopback":priv?t("Private address","Private Adresse"):a===169&&b===254?"Link-local":t("Not a private range","Kein privater Bereich"))+`\n/${p}: ${(2**(32-p)).toLocaleString(t("en","de"))} ${t("addresses","Adressen")}`}
+  if(k==="url"){const s=v.trim(),u=new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(s)?s:"https://"+s),w=[];if(u.protocol!=="https:")w.push(t("No HTTPS","Kein HTTPS"));if(u.username)w.push(t("Text before @ hides the real host","Text vor @ verschleiert den echten Host"));if(/^[\d.]+$/.test(u.hostname))w.push(t("Host is a raw IP address","Host ist eine reine IP-Adresse"));if(u.hostname.includes("xn--"))w.push(t("Look-alike characters possible","Verwechselbare Zeichen möglich"));r=`Host: ${u.hostname}\n`+(w.join("\n")||t("No obvious warning signs (not proof it is safe)","Keine offensichtlichen Warnzeichen (kein Sicherheitsbeweis)"))}
+ }catch{r=t("ERROR: invalid input","FEHLER: ungültige Eingabe")}
+ const o=$("o-"+id);o.textContent=r;o.style.color=/^(ERROR|FEHLER)/.test(r)&&k==="gen"?"var(--bad)":"";
+}
+
+/* ---------- sound and voice ---------- */
+let ac,music;
+function beep(f,d=.06,vol=.04,type="square"){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
+$("snd").onclick=()=>{
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+ if(music){clearInterval(music);music=null}else{ac=ac||new AC();ac.resume();let n=0;
+  music=setInterval(()=>{beep([110,165,220,262,330,262,220,165][n%8],.35,.03,"triangle");if(n++%16===0)beep(55,2,.05,"sine")},280)}
+ $("snd").textContent=music?"♪ on":"♪ off";$("snd").setAttribute("aria-pressed",!!music);
+};
+function hello(){
+ if(!window.speechSynthesis)return;speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(t("Hello, visitor. Access granted. Welcome to the system of Nandini Khatri.","Hallo. Zugriff gewährt. Willkommen im System von Nandini Khatri."));
+ u.lang=t("en-US","de-DE");u.pitch=.4;u.rate=.85;speechSynthesis.speak(u);
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click",async e=>{
+ if(music&&e.target.closest("button,a,summary"))beep(880);
+ const a=e.target.closest('a[href^="#"]');
+ if(a){const x=$(a.hash.slice(1));if(x){e.preventDefault();x.scrollIntoView({behavior:calm?"auto":"smooth"})}return}
+ const b=e.target.closest("#app button");if(!b)return;const d=b.dataset;
+ if(d.say)hello();
+ if(d.vault){if(d.vault==="new"){newCode();$("vault-in").value="";drawVault()}else guess()}
+ if(d.stage!==undefined){stage=+d.stage;audited=false;drawIAM()}
+ if(d.audit){audited=true;drawIAM()}
+ if(d.skill){skill=d.skill;filter()}
+ if(d.cmd)run(d.cmd);
+ if(d.tool){const x=tools[d.tool];$("info").textContent=x[0]+": "+x[1+L]}
+ if(d.steg)steg(d.steg);
+ if(d.ans&&picked===null){picked=+d.ans;if(picked===quiz[qi][0])score++;ask()}
+ if(d.next){if(qi>=quiz.length){qi=score=0}else qi++;picked=null;ask()}
+ if(d.run)use(d.run);
+ if(d.copy){const text=$(d.copy).textContent;if(!text||/^(ERROR|FEHLER):/.test(text))return;const old=b.textContent;
+  try{await navigator.clipboard.writeText(text);b.textContent=t("Copied","Kopiert")}catch{b.textContent=t("Select the text","Text markieren")}
+  setTimeout(()=>b.textContent=old,1200)}
+});
+$("lang").onclick=()=>{L=1-L;store("lang",t("en","de"));render();fit()};
+$("theme").onclick=()=>{T=THEMES[(THEMES.indexOf(T)+1)%THEMES.length];store("look",T);theme()};
+$("up").onclick=()=>scrollTo({top:0,behavior:calm?"auto":"smooth"});
+addEventListener("scroll",()=>$("bar").style.width=Math.min(100,100*scrollY/(document.documentElement.scrollHeight-innerHeight||1))+"%",{passive:true});
+
+/* ---------- background: flowing contour lines that part around the pointer ---------- */
+const cv=$("bg"),g=cv.getContext("2d");
+let W,H,col={},mx=-999,my=-999;
+function readColors(){const css=getComputedStyle(document.documentElement);for(const k of ["a","b","c","ink"])col[k]=css.getPropertyValue("--"+k).trim()}
+function size(){const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;g.setTransform(r,0,0,r,0,0)}
+function draw(ms){
+ g.clearRect(0,0,W,H);g.lineWidth=1;
+ const time=calm?0:ms/4000,n=Math.ceil(H/46)+2;
+ for(let i=0;i<n;i++){g.strokeStyle=i%6===3?col.b:col.a;g.globalAlpha=.3;g.beginPath();
+  for(let x=-10;x<=W+10;x+=12){let y=i*46-23+Math.sin(x/190+i*.55+time)*20+Math.sin(x/67-i+time*1.7)*7;
+   const d=Math.hypot(x-mx,y-my);if(d<140)y+=(y<my?-1:1)*(140-d)*.35;
+   x<0?g.moveTo(x,y):g.lineTo(x,y)}
+  g.stroke()}
+ if(rain){g.fillStyle=col.c;g.font="14px monospace";for(let i=0;i<W/28;i++)for(let k=0;k<10;k++){g.globalAlpha=(1-k/10)*.45;g.fillText((i*7+k*3+(ms/300|0))%2,i*28,(ms*(.08+i%5*.03)+i*137-k*16)%(H+160))}}
+ g.globalAlpha=1;
+ if(!calm)requestAnimationFrame(draw);
+}
+
+/* ---------- the portrait: ridges seeded by a name ---------- */
+let anim;
+function portrait(){
+ const c=$("print"),x=c.getContext("2d"),name=$("who").value.trim()||"?";
+ let h=2166136261;for(const ch of name)h=Math.imul(h^ch.codePointAt(0),16777619)>>>0;
+ const rnd=()=>{h=(h+0x6D2B79F5)>>>0;let z=Math.imul(h^h>>>15,1|h);z^=z+Math.imul(z^z>>>7,61|z);return((z^z>>>14)>>>0)/4294967296};
+ const waves=[2,3,5].map(k=>({k,amp:.02+rnd()*.07,ph:rnd()*7,drift:(rnd()-.5)*.3}));
+ const lean=(rnd()-.5)*46,twist=(rnd()-.5)*.5;
+ const rings=Array.from({length:24},(_,i)=>({gap:rnd()*6.28,len:.15+rnd()*.7,accent:rnd()<.18,i}));
+ const r=devicePixelRatio||1;c.width=360*r;c.height=440*r;x.setTransform(c.width/360,0,0,c.height/440,0,0);x.lineCap="round";
+ const ring=q=>{const i=q.i,rad=8+i*7,fade=1-i/24;x.strokeStyle=q.accent?col.b:col.ink;x.lineWidth=q.accent?3.4:2.2;x.beginPath();let pen=false;
+  for(let a=0;a<=6.3;a+=.035){
+   if((a-q.gap+6.28)%6.28<q.len){pen=false;continue}
+   let m=1;for(const w of waves)m+=w.amp*Math.sin(w.k*a+w.ph+i*w.drift);
+   const px=180+Math.cos(a+twist*fade)*rad*m+lean*fade,py=215+Math.sin(a+twist*fade)*rad*m*1.2+30*fade;
+   pen?x.lineTo(px,py):x.moveTo(px,py);pen=true}
+  x.stroke()};
+ cancelAnimationFrame(anim);
+ if(calm){rings.forEach(ring);return}
+ let i=0;const step=()=>{ring(rings[i++]);if(i<rings.length)anim=requestAnimationFrame(step)};step();
+}
+addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY;
+ all(".tilt").forEach(c=>c.style.transform="");
+ const c=e.target.closest?.(".tilt");
+ if(c&&!calm&&e.pointerType==="mouse"){const r=c.getBoundingClientRect();c.style.transform=`perspective(700px) rotateY(${((e.clientX-r.left)/r.width-.5)*7}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*7}deg)`}});
+
+document.addEventListener("pointerover",e=>{const a=e.target.closest("#links a,#brand");if(a&&e.pointerType==="mouse"&&!a.contains(e.relatedTarget))decrypt(a)});
+document.addEventListener("pointerdown",e=>{if(calm)return;for(let i=0;i<8;i++){const n=document.createElement("span");n.className="spark";n.setAttribute("aria-hidden","true");n.textContent=Math.random()<.5?"0":"1";n.style.left=e.clientX+"px";n.style.top=e.clientY+"px";n.style.setProperty("--x",Math.cos(i*.785)*45+"px");n.style.setProperty("--y",Math.sin(i*.785)*45+"px");document.body.append(n);setTimeout(()=>n.remove(),700)}});
+
+function fit(){const h=document.querySelector("nav").offsetHeight;$("app").style.paddingTop=h+"px";document.documentElement.style.scrollPaddingTop=h+"px"}
+addEventListener("resize",()=>{size();fit();if(calm)draw(0)});
+
+/* ---------- short skippable intro, once per visit ---------- */
+function boot(){
+ let seenBefore;try{seenBefore=sessionStorage.getItem("boot");sessionStorage.setItem("boot","1")}catch{}
+ if(calm||seenBefore||location.hash)return;
+ const el=$("boot"),lines=["> booting portfolio...","> loading identity modules   [OK]","> checking MFA               [OK]","> access granted.",t("\n(tap to skip)","\n(tippen zum Überspringen)")];
+ el.hidden=false;let i=0;
+ const end=()=>{clearInterval(id);el.classList.add("gone");setTimeout(()=>el.hidden=true,700)};
+ const id=setInterval(()=>{if(i<lines.length)el.textContent+=lines[i++]+"\n";else end()},320);
+ el.onclick=end;addEventListener("keydown",end,{once:true});
+}
+size();render();fit();draw(0);boot();
+</script>
+</body>
+</html>
